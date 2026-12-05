@@ -10,3 +10,9 @@ if(enquiry) { const requested=new URLSearchParams(location.search).get('enquiry'
  document.querySelector('#copy-enquiry').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('#enquiry-copy').textContent);document.querySelector('#enquiry-status').textContent='Enquiry copied. Nothing has been sent.';}catch{document.querySelector('#enquiry-status').textContent='Copy is unavailable. Select and copy the preview text. Nothing has been sent.';}});
 }
 document.querySelector('#print-proposition')?.addEventListener('click',()=>window.print());
+
+document.querySelector('#copy-email')?.addEventListener('click', async () => {
+  const status = document.querySelector('#email-status');
+  try { await navigator.clipboard.writeText('hello@intervene.uk'); status.textContent = 'Email address copied. Nothing has been sent.'; }
+  catch { status.textContent = 'Select and copy hello@intervene.uk. Nothing has been sent.'; }
+});
