@@ -23,6 +23,20 @@ if (enquiry) {
   if (Object.hasOwn(routes, request)) enquiry.value = request;
   function updateEnquiry() {
     [title.textContent, intro.textContent, help.textContent, prompt.textContent] = routes[enquiry.value];
+    const option = enquiry.selectedOptions[0];
+    const fee = document.querySelector('#contact-fee');
+    fee.textContent = option.dataset.price ? 'Indicative fee · ' + option.dataset.price : 'Contact Intervene';
+    if (option.dataset.price) {
+      if (option.value === 'assessment') {
+        const mark = document.createElement('span');
+        mark.className = 'agda-reg';
+        mark.textContent = '®';
+        title.replaceChildren('AGDA', mark, ' Assessment');
+      } else {
+        title.textContent = option.textContent;
+      }
+      intro.textContent = option.dataset.purpose + ' We’ll confirm scope, fee and timing before you commit.';
+    }
     preview.hidden = true;
     status.textContent = '';
     copy.textContent = '';
@@ -33,7 +47,9 @@ if (enquiry) {
     const org = document.querySelector('#organisation').value.trim();
     const question = document.querySelector('#question').value.trim();
     const subject = enquiry.selectedOptions[0].textContent;
-    copy.textContent = ['Subject: ' + subject, org, question].filter(Boolean).join('\n\n');
+    const requestLine = enquiry.selectedOptions[0].dataset.price
+      ? 'Please contact me to discuss scope, fees and availability for the ' + subject + '.' : '';
+    copy.textContent = ['Subject: ' + subject, requestLine, org, question].filter(Boolean).join('\n\n');
     preview.hidden = false;
     status.textContent = 'Preview prepared on this device. Nothing has been sent.';
     preview.scrollIntoView({ block: 'nearest' });

@@ -1,0 +1,1 @@
+function e(){let e=location.hash.slice(1);if(!e)return;let t=document.getElementById(e);if(!t?.closest(`.options`))return;let n=t.matches(`details`)?t:t.querySelector(`:scope > details`);n instanceof HTMLDetailsElement&&(n.open=!0)}e(),window.addEventListener(`hashchange`,e);
