@@ -1,0 +1,1 @@
+document.querySelectorAll(`[data-comparison]`).forEach(e=>{let t=e.querySelector(`.phase-picker`),n=[...t.querySelectorAll(`button`)],r=[...e.querySelectorAll(`[data-explanation]`)],i=t=>{e.dataset.phase=String(t),r.forEach((e,r)=>{e.hidden=t!==r,n[r].setAttribute(`aria-pressed`,String(t===r))})};n.forEach((e,t)=>e.addEventListener(`click`,()=>i(t))),i(0),t.hidden=!1});
