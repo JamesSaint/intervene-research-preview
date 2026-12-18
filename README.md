@@ -6,6 +6,6 @@ Compiled static website and already-public assets only. Editable source and rese
 
 Production at https://intervene.uk/ is separate. No CNAME or DNS changes form part of this deployment.
 
-Source revision: f7725ed552f3707e2e971b638576ce7e5ff6dfff
+Source revision: 1cac2063df6d94e95e41d3c64629d5244138e1fd
 
 © 2026 Intervene Limited. AGDA is a registered trade mark of Intervene Limited in the United Kingdom. Font licences are included with the assets.

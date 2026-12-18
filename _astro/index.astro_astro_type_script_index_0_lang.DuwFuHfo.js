@@ -1,1 +1,0 @@
-import{r as e}from"./window-model.B6ix8Vu2.js";function t(){let t=new URLSearchParams(location.search).get(`scenario`);e.some(e=>e.key===t)&&document.dispatchEvent(new CustomEvent(`intervene:scenario-set`,{detail:{key:t}}))}document.addEventListener(`DOMContentLoaded`,t,{once:!0});
