@@ -1,0 +1,1 @@
+var e=document.querySelector(`#print-brief`);e&&(e.hidden=!1,e.addEventListener(`click`,()=>{document.body.classList.add(`brief-only`),window.print()}),window.addEventListener(`afterprint`,()=>document.body.classList.remove(`brief-only`)));
