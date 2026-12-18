@@ -23,7 +23,8 @@ document.addEventListener('keydown', event => {
 
 const enquiry = document.querySelector('#enquiry');
 if (enquiry) {
-  const request = new URLSearchParams(location.search).get('enquiry');
+  const params = new URLSearchParams(location.search);
+  const request = params.get('enquiry') || params.get('starting_point');
   const title = document.querySelector('#contact-title');
   const intro = document.querySelector('#contact-intro');
   const help = document.querySelector('#contact-help');
@@ -37,6 +38,7 @@ if (enquiry) {
     check: ['Discuss an Authority Check', general[1], 'Which system is involved? Tell us where authority or out-of-hours cover is uncertain.', 'Who needs to be reachable? (optional)'],
     review: ['Discuss a readiness review', general[1], 'Tell us what you need to demonstrate and where the evidence may be incomplete.', 'What evidence do you need? (optional)'],
     assessment: ['Discuss a full assessment', general[1], 'Describe the decision and the consequence that makes timing critical.', 'What sets the time limit? (optional)'],
+    network: ['Discuss the practitioner network', 'Bring a specific intervention question to the person accountable for a system.', 'Tell us about the decisions you encounter in your field. Leave out names and confidential details.', 'Area of practice (optional)'],
     academic: ['Ask about the study', 'Discuss the study design, a research question or a potential academic collaboration.', 'Describe the question or area of expertise you would like to discuss.', 'Research question (optional)'],
     research: ['Discuss a research partnership', 'Explore a funded study with Intervene.', 'Outline the question, the type of evidence that may be available and a possible funding route.', 'Proposed contribution (optional)'],
     licensing: ['Discuss licensing', 'Explore a specific institutional use of the methodology.', 'Tell us how you would use the methodology and in what setting.', 'Intended use (optional)']
